@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Folleto · Bestias y Monstruos · Dragón Primordial</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Cinzel+Decorative:wght@700;900&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fire:#ff4d00; --ember:#ff8c00; --gold:#ffd700;
+    --dark:#050305; --deep:#0d0509; --blood:#8b0000;
+    --teal:#00c8a0; --purple:#9b00ff;
+    --cream:#e8d5b0; --muted:#a08060;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background: #1a1a1a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 30px;
+  }
+
+  .folleto {
+    width: 210mm;
+    min-height: 297mm;
+    background: var(--dark);
+    position: relative;
+    overflow: hidden;
+    font-family: 'Cinzel', serif;
+    color: var(--cream);
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0 80px rgba(255,80,0,0.4), 0 0 160px rgba(80,0,120,0.2);
+  }
+
+  /* Background atmospheric layers */
+  .folleto::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 90% 50% at 50% 0%, rgba(180,40,0,0.25) 0%, transparent 60%),
+      radial-gradient(ellipse 70% 40% at 50% 100%, rgba(80,0,120,0.2) 0%, transparent 60%),
+      radial-gradient(ellipse 100% 30% at 50% 50%, rgba(255,60,0,0.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* Subtle grid texture */
+  .folleto::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,100,0,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,100,0,0.02) 1px, transparent 1px);
+    background-size: 20px 20px;
+    pointer-events: none;
+  }
+
+  /* ========= HERO SECTION ========= */
+  .hero {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 12mm 15mm 8mm;
+  }
+
+  .hero-eyebrow {
+    font-size: 6pt;
+    letter-spacing: 0.6em;
+    color: var(--ember);
+    text-transform: uppercase;
+    margin-bottom: 3mm;
+  }
+
+  .hero-beast-row {
+    font-size: 28pt;
+    margin-bottom: 3mm;
+    filter: drop-shadow(0 0 15px rgba(255,100,0,0.5));
+    letter-spacing: 3mm;
+  }
+
+  .hero-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 30pt;
+    font-weight: 900;
+    background: linear-gradient(160deg, #ffe680 0%, #ff8c00 35%, #ff2200 65%, #9b00ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.1;
+    filter: drop-shadow(0 0 20px rgba(255,100,0,0.4));
+    margin-bottom: 2mm;
+  }
+
+  .hero-subtitle {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 10pt;
+    color: #d4b88a;
+    margin-bottom: 3mm;
+    letter-spacing: 0.05em;
+  }
+
+  .hero-divider {
+    width: 60%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--fire), var(--gold), var(--fire), transparent);
+    margin: 0 auto 3mm;
+  }
+
+  .hero-badges {
+    display: flex;
+    gap: 3mm;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .hero-badge {
+    font-size: 6pt;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 2mm 5mm;
+    border: 1px solid rgba(255,140,0,0.35);
+    color: var(--gold);
+    background: rgba(255,80,0,0.08);
+    clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+  }
+
+  /* ========= MAIN CONTENT ========= */
+  .main-content {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    padding: 0 12mm 8mm;
+    display: flex;
+    flex-direction: column;
+    gap: 5mm;
+  }
+
+  /* Two-column layout */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5mm;
+  }
+
+  .section {
+    display: flex;
+    flex-direction: column;
+    gap: 2mm;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 2mm;
+    margin-bottom: 1mm;
+  }
+
+  .section-icon { font-size: 12pt; }
+
+  .section-title {
+    font-size: 9pt;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--gold), var(--ember));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .section-title.purple {
+    background: linear-gradient(135deg, #dd99ff, var(--purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .section-title.red {
+    background: linear-gradient(135deg, #ff9999, #ff3333);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .section-title.teal {
+    background: linear-gradient(135deg, #80ffee, var(--teal));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .rule {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--fire), transparent);
+    margin-bottom: 1mm;
+  }
+  .rule.purple { background: linear-gradient(90deg, transparent, var(--purple), transparent); }
+  .rule.red     { background: linear-gradient(90deg, transparent, #ff4444, transparent); }
+  .rule.teal    { background: linear-gradient(90deg, transparent, var(--teal), transparent); }
+
+  .beast-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1mm 2mm;
+  }
+
+  .beast-entry {
+    display: flex;
+    align-items: center;
+    gap: 1.5mm;
+    font-size: 6pt;
+    color: #c4a880;
+    letter-spacing: 0.03em;
+    line-height: 1.5;
+  }
+  .beast-entry .ei { font-size: 7.5pt; }
+  .beast-entry .en { flex: 1; }
+
+  /* Full-width feature strip */
+  .feature-strip {
+    background: rgba(255,100,0,0.06);
+    border: 1px solid rgba(255,140,0,0.2);
+    padding: 4mm 6mm;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3mm;
+    text-align: center;
+  }
+
+  .feat-item { display: flex; flex-direction: column; gap: 1mm; align-items: center; }
+  .feat-icon { font-size: 14pt; filter: drop-shadow(0 0 6px rgba(255,100,0,0.4)); }
+  .feat-title { font-size: 6pt; font-weight: 700; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; }
+  .feat-desc  { font-size: 5pt; color: var(--muted); font-family: 'IM Fell English', serif; font-style: italic; line-height: 1.4; }
+
+  /* Monster section */
+  .monster-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3mm;
+  }
+
+  .monster-sub-label {
+    font-size: 5.5pt;
+    letter-spacing: 0.3em;
+    color: #ff8888;
+    text-transform: uppercase;
+    margin-bottom: 1mm;
+    display: block;
+  }
+  .monster-sub-label.npc { color: #8899bb; }
+
+  .monster-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8mm;
+  }
+  .monster-entry {
+    font-size: 6pt;
+    color: #b09080;
+    display: flex;
+    gap: 1.5mm;
+    align-items: center;
+  }
+  .monster-entry .mi { font-size: 7pt; }
+
+  /* Secret box */
+  .secret-box {
+    border: 1px dashed rgba(155,0,255,0.4);
+    background: rgba(155,0,255,0.04);
+    padding: 3mm 5mm;
+    text-align: center;
+  }
+  .secret-box p {
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+    font-size: 7pt;
+    color: rgba(180,100,255,0.8);
+    line-height: 1.6;
+  }
+
+  /* CTA Banner */
+  .cta-banner {
+    background: linear-gradient(135deg, rgba(255,80,0,0.15), rgba(80,0,120,0.15));
+    border: 1px solid rgba(255,140,0,0.3);
+    padding: 5mm 8mm;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 2mm;
+    align-items: center;
+    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+  }
+  .cta-label {
+    font-size: 6pt;
+    letter-spacing: 0.4em;
+    color: var(--ember);
+    text-transform: uppercase;
+  }
+  .cta-main {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 11pt;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--gold), var(--ember));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .cta-sub {
+    font-size: 7pt;
+    color: var(--muted);
+    font-family: 'IM Fell English', serif;
+    font-style: italic;
+  }
+
+  /* ========= FOOTER ========= */
+  .footer {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid rgba(255,140,0,0.15);
+    padding: 4mm 12mm;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 2mm;
+  }
+  .footer-brand {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 7pt;
+    background: linear-gradient(135deg, var(--gold), var(--ember));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .footer-social {
+    display: flex;
+    gap: 3mm;
+    flex-wrap: wrap;
+  }
+  .footer-social span {
+    font-size: 5.5pt;
+    color: rgba(255,140,0,0.5);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 1mm;
+  }
+  .footer-note {
+    font-size: 5.5pt;
+    color: rgba(255,140,0,0.3);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  @media print {
+    body { background: white; padding: 0; min-height: auto; }
+    .folleto { box-shadow: none; }
+    @page { size: A4 portrait; margin: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="folleto">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-eyebrow">Roblox · Era Salvaje · @Dragón Primordial</div>
+    <div class="hero-beast-row">🦁 🐲 🐺 🦂 🕷️</div>
+    <div class="hero-title">BESTIAS<br>Y MONSTRUOS</div>
+    <div class="hero-subtitle">Elige tu Bestia. Desata tu Forma. Domina la Era.</div>
+    <div class="hero-divider"></div>
+    <div class="hero-badges">
+      <div class="hero-badge">🎮 Gratis en Roblox</div>
+      <div class="hero-badge">⚔️ 14 Bestias</div>
+      <div class="hero-badge">👹 16+ Monstruos</div>
+      <div class="hero-badge">🌑 Sistema Día/Noche</div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+
+    <!-- Feature Strip -->
+    <div class="feature-strip">
+      <div class="feat-item">
+        <span class="feat-icon">⚖️</span>
+        <span class="feat-title">3 Linajes</span>
+        <span class="feat-desc">Puras, Corruptas y Origen — cada una con su propio poder</span>
+      </div>
+      <div class="feat-item">
+        <span class="feat-icon">⚡</span>
+        <span class="feat-title">Pasivas Únicas</span>
+        <span class="feat-desc">Cada bestia define un estilo de combate irrepetible</span>
+      </div>
+      <div class="feat-item">
+        <span class="feat-icon">🌑</span>
+        <span class="feat-title">Buff Nocturno</span>
+        <span class="feat-desc">La noche despierta poderes ocultos en tu bestia</span>
+      </div>
+      <div class="feat-item">
+        <span class="feat-icon">🏅</span>
+        <span class="feat-title">Emblemas</span>
+        <span class="feat-desc">Demuestra tu poder con logros legendarios</span>
+      </div>
+    </div>
+
+    <!-- Bestias Two Column -->
+    <div class="two-col">
+
+      <!-- Bestias Puras -->
+      <div class="section">
+        <div class="section-header">
+          <span class="section-icon">👑</span>
+          <span class="section-title">Bestias Puras</span>
+        </div>
+        <div class="rule"></div>
+        <div class="beast-grid">
+          <div class="beast-entry"><span class="ei">🦁</span><span class="en">León</span></div>
+          <div class="beast-entry"><span class="ei">🐲</span><span class="en">Dragón</span></div>
+          <div class="beast-entry"><span class="ei">🐍</span><span class="en">Serpiente</span></div>
+          <div class="beast-entry"><span class="ei">🐢</span><span class="en">Tortuga</span></div>
+          <div class="beast-entry"><span class="ei">🐦‍🔥</span><span class="en">Fénix</span></div>
+          <div class="beast-entry"><span class="ei">🦊</span><span class="en">Zorro</span></div>
+          <div class="beast-entry"><span class="ei">🦖</span><span class="en">Rey Lagarto</span></div>
+          <div class="beast-entry"><span class="ei">🦂</span><span class="en">Escorpión</span></div>
+        </div>
+      </div>
+
+      <!-- Bestias Corruptas + Origen -->
+      <div class="section">
+        <div class="section-header">
+          <span class="section-icon">🩸</span>
+          <span class="section-title purple">Bestias Corruptas</span>
+        </div>
+        <div class="rule purple"></div>
+        <div class="beast-grid">
+          <div class="beast-entry"><span class="ei">🕷️</span><span class="en">Araña</span></div>
+          <div class="beast-entry"><span class="ei">🐳</span><span class="en">Ballena</span></div>
+          <div class="beast-entry"><span class="ei">🦄</span><span class="en">Unicornio</span></div>
+          <div class="beast-entry"><span class="ei">🧪</span><span class="en">Quimera</span></div>
+          <div class="beast-entry"><span class="ei">🐺</span><span class="en">Lobo</span></div>
+        </div>
+
+        <div style="margin-top:2.5mm;">
+          <div class="section-header">
+            <span class="section-icon">⚖️</span>
+            <span class="section-title teal">Bestia Origen</span>
+          </div>
+          <div class="rule teal"></div>
+          <div class="beast-entry" style="margin-top:1mm;"><span class="ei">👤</span><span class="en">Humano — El inicio de todo poder</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Monsters Section -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-icon">⚠️</span>
+        <span class="section-title red">Monstruos Peligrosos</span>
+      </div>
+      <div class="rule red"></div>
+      <div class="monster-two-col">
+        <div>
+          <span class="monster-sub-label">👑 Jefes</span>
+          <div class="monster-list">
+            <div class="monster-entry"><span class="mi">🐚</span> Cangrejo Ermitaño</div>
+            <div class="monster-entry"><span class="mi">🦈</span> Tiburón de Agua</div>
+            <div class="monster-entry"><span class="mi">🐍</span> Hidra</div>
+            <div class="monster-entry"><span class="mi">🐔</span> Basilisco</div>
+            <div class="monster-entry"><span class="mi">🐗</span> Jabalí Mutante</div>
+            <div class="monster-entry"><span class="mi">🦕</span> Plesiosaurio</div>
+            <div class="monster-entry"><span class="mi">🧊</span> ??? Oculto</div>
+            <div class="monster-entry"><span class="mi">🌳</span> ??? Oculto</div>
+          </div>
+        </div>
+        <div>
+          <span class="monster-sub-label npc">👹 NPC Hostiles</span>
+          <div class="monster-list">
+            <div class="monster-entry"><span class="mi">🐛</span> Oruga</div>
+            <div class="monster-entry"><span class="mi">🌸</span> Flor Monstruo</div>
+            <div class="monster-entry"><span class="mi">🦇</span> Murciélago de Ébano</div>
+            <div class="monster-entry"><span class="mi">🐺</span> Licántropo Lunar</div>
+            <div class="monster-entry"><span class="mi">🐲</span> Dragón Abisal</div>
+            <div class="monster-entry"><span class="mi">🐴</span> Caballo</div>
+            <div class="monster-entry"><span class="mi">⛄</span> ??? Oculto</div>
+            <div class="monster-entry"><span class="mi">🌿</span> ??? Oculto</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Secret Box -->
+    <div class="secret-box">
+      <p>⛓️ Aún hay Bestias ocultas esperando ser liberadas, y Monstruos que acechan en las sombras más profundas.<br>
+      ¿Te atreves a descubrir qué secretos guarda la Era Salvaje? 🌑</p>
+    </div>
+
+    <!-- CTA Banner -->
+    <div class="cta-banner">
+      <div class="cta-label">🏹 ¡Elige tu Bestia y domina la Era Salvaje! 🏹</div>
+      <div class="cta-main">JUGAR AHORA · GRATIS EN ROBLOX</div>
+      <div class="cta-sub">Busca "Bestias y Monstruos" en Roblox · Creado por @4UFrancisco</div>
+    </div>
+
+  </div><!-- /main-content -->
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-brand">🐉 Dragón Primordial</div>
+    <div class="footer-social">
+      <span>🎵 TikTok</span>
+      <span>💬 Discord</span>
+      <span>▶️ YouTube</span>
+      <span>📸 Instagram</span>
+      <span>𝕏 Twitter</span>
+    </div>
+    <div class="footer-note">atom.bio/dragonprimordial12</div>
+  </div>
+
+</div><!-- /folleto -->
+
+</body>
+</html>
